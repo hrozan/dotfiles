@@ -61,12 +61,23 @@ command -v fzf >/dev/null && source <(fzf --zsh)
 [[ -f $HOME/.oh-my-zsh/plugins/z/z.plugin.zsh ]] && source $HOME/.oh-my-zsh/plugins/z/z.plugin.zsh
 
 # --- nvm (lazy: only loaded the first time you run nvm/node/npm/npx/yarn) ---
-export NVM_DIR="$BREW_PREFIX/opt/nvm"
+# NVM_DIR must NOT point inside the Homebrew prefix: nvm's own brew caveat
+# warns that upgrading or reinstalling the formula destroys every node version
+# installed beneath it. So the scripts are sourced from the prefix, while the
+# installed versions live in $HOME.
+export NVM_DIR="$HOME/.nvm"
+NVM_BREW="$BREW_PREFIX/opt/nvm"
 for __nvm_cmd in nvm node npm npx yarn; do
   eval "${__nvm_cmd}() {
     unset -f nvm node npm npx yarn
-    [[ -s \"\$NVM_DIR/nvm.sh\" ]] && source \"\$NVM_DIR/nvm.sh\"
-    [[ -s \"\$NVM_DIR/etc/bash_completion.d/nvm\" ]] && source \"\$NVM_DIR/etc/bash_completion.d/nvm\"
+    [[ -d \$NVM_DIR ]] || mkdir -p \"\$NVM_DIR\"
+    [[ -s \"\$NVM_BREW/nvm.sh\" ]] && source \"\$NVM_BREW/nvm.sh\"
+    # nvm ships a *bash* completion; zsh needs bashcompinit to read it, or it
+    # errors with 'compdef: _comps: assignment to invalid subscript range'.
+    if [[ -s \"\$NVM_BREW/etc/bash_completion.d/nvm\" ]]; then
+      autoload -U +X bashcompinit && bashcompinit
+      source \"\$NVM_BREW/etc/bash_completion.d/nvm\"
+    fi
     ${__nvm_cmd} \"\$@\"
   }"
 done
@@ -77,6 +88,14 @@ if command -v pyenv 1>/dev/null 2>&1; then
   eval "$(pyenv init --path)"
   eval "$(pyenv init -)"
 fi
+
+# --- Machine-local overrides -----------------------------------------------
+# Host-specific setup (work proxies, internal registries, extra PATH entries)
+# belongs in ~/.zshrc.local, which is NOT in this repo. Sourced here, near the
+# end, so it can override anything above it, but still before syntax
+# highlighting -- which has to stay last. Set any ZSH_HIGHLIGHT_* options in
+# the local file and they will still be picked up.
+[[ -f $HOME/.zshrc.local ]] && source $HOME/.zshrc.local
 
 # --- Syntax highlighting (must be sourced last) ---
 [[ -f $HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && \
