@@ -50,10 +50,13 @@ link() {
 echo "Linking from $DOTFILES"
 
 link zshrc.sh      "$HOME/.zshrc"
+link zshenv.sh     "$HOME/.zshenv"
 link .gitconfig    "$HOME/.gitconfig"
 link .ideavimrc    "$HOME/.ideavimrc"
 link kitty.conf    "$HOME/.config/kitty/kitty.conf"
 link starship.toml "$HOME/.config/starship.toml"
+link gh/config.yml "$HOME/.config/gh/config.yml"   # NOT hosts.yml: that holds a token
+link claude/settings.json "$HOME/.claude/settings.json"
 
 echo
 echo "$linked linked, $skipped already correct, $backed_up backed up"

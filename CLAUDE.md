@@ -13,6 +13,9 @@ Consequence: editing a file here changes the live configuration immediately. The
 | Repo file | Linked from | Status |
 | --- | --- | --- |
 | `zshrc.sh` | `~/.zshrc` | symlinked |
+| `zshenv.sh` | `~/.zshenv` | symlinked (read by *every* zsh, before `zshrc.sh`) |
+| `gh/config.yml` | `~/.config/gh/config.yml` | symlinked — `hosts.yml` is deliberately **not** tracked |
+| `claude/settings.json` | `~/.claude/settings.json` | symlinked |
 | `kitty.conf` | `~/.config/kitty/kitty.conf` | symlinked |
 | `starship.toml` | `~/.config/starship.toml` | symlinked |
 | `.gitconfig` | `~/.gitconfig` | symlinked |
@@ -21,12 +24,20 @@ Consequence: editing a file here changes the live configuration immediately. The
 
 `run install.sh` after adding a config file to the repo — and add it to the `link` list in that script, or it is backed up but never linked.
 
-**Not in this repo:** the Neovim config is its own repo (`github.com/hrozan/nvim`, cloned to `~/.config/nvim` by `bootstrap.sh`). `btop`, `ghostty` and `zed` configs are deliberately out of scope.
+**Not in this repo, on purpose:**
+
+- The Neovim config is its own repo (`github.com/hrozan/nvim`, cloned to `~/.config/nvim` by `bootstrap.sh`).
+- `btop`, `ghostty` and `zed` configs are out of scope.
+- `~/.config/atuin` and `~/.config/cagent` are leftovers from tools that are not installed; `~/.config/opencode` holds only a plugin `package.json`. Nothing there is worth tracking — don't "helpfully" add them.
+
+**This repo is public.** It publishes <https://hrozan.github.io/dotfiles/>, so everything committed is published. Before adding any file, read it and check for credentials. Never add `~/.config/gh/hosts.yml`, `~/.config/github-copilot/`, `~/.config/1Password/`, `~/.ssh/`, `~/.gnupg/`, `~/.aws/`, `~/.npmrc` or `~/.netrc`; `.gitignore` guards against a stray copy, and `_config.yml` keeps the published site to `index.md` alone.
+
+A tool that rewrites its own config (`gh config set`, Claude Code's `/config`) may replace the symlink with a regular file. Nothing breaks and nothing is lost — the next `./install.sh` backs that file up and relinks, and `--dry-run` shows it as `backup -> ...` beforehand.
 
 ## Commands
 
 ```bash
-./bootstrap.sh              # fresh machine: homebrew -> Brewfile -> links -> nvim -> zsh plugins
+./bootstrap.sh              # fresh machine: homebrew -> rustup -> Brewfile -> links -> nvim -> zsh plugins
 ./install.sh                # (re)create the symlinks; idempotent
 ./install.sh --dry-run      # show what install.sh would change, write nothing
 brew bundle install --file=Brewfile    # restore packages
