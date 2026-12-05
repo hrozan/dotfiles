@@ -41,12 +41,3 @@ cask "vlc"
 cargo "nvim-mcp"
 npm "markdownlint-cli"
 
-# Deliberately NOT tracked here, even though some are still installed on this
-# machine: btop, ghostty, zed, visual-studio-code, duti, create-tauri-app, and
-# everything python (pyenv, pyenv-virtualenv, pipx, jupyterlab), and the
-# libraries that came in as pyenv's build dependencies (openssl@3, readline,
-# sqlite, xz, zlib). readline, sqlite and xz are dependencies of formulae
-# above, so brew still installs them; openssl@3 and zlib nothing here needs.
-#
-# `brew bundle dump --force` re-adds whatever is installed locally, so prune
-# this list again before committing, or a dump will quietly bring them back.
