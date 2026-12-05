@@ -28,6 +28,7 @@ Consequence: editing a file here changes the live configuration immediately. The
 
 - The Neovim config is its own repo (`github.com/hrozan/nvim`, cloned to `~/.config/nvim` by `bootstrap.sh`).
 - `btop`, `ghostty` and `zed` configs are out of scope.
+- `wez-term/` is tracked (it came from `main`) but deliberately **not** linked by `install.sh`: wezterm is not installed, and there is no `~/.config/wezterm`. It is a backup, not part of the sync, so `--check` says nothing about it.
 - `~/.config/atuin` and `~/.config/cagent` are leftovers from tools that are not installed; `~/.config/opencode` holds only a plugin `package.json`. Nothing there is worth tracking — don't "helpfully" add them.
 
 **This repo is public.** It publishes <https://hrozan.github.io/dotfiles/>, so everything committed is published. Before adding any file, read it and check for credentials. Never add `~/.config/gh/hosts.yml`, `~/.config/github-copilot/`, `~/.config/1Password/`, `~/.ssh/`, `~/.gnupg/`, `~/.aws/`, `~/.npmrc` or `~/.netrc`; `.gitignore` guards against a stray copy, and `_config.yml` keeps the published site to `index.md` alone.

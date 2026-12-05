@@ -51,7 +51,8 @@ pins, the Neovim checkout, and that no credential file has become tracked.
 | `claude/settings.json` | `~/.claude/settings.json` |
 
 `Brewfile` pins the packages. `Powershell.ps1` is for Windows and is not
-linked on macOS. `index.md` is the page published by GitHub Pages, and
+linked on macOS. `wez-term/` is kept as a backup but not linked either —
+wezterm is not installed here. `index.md` is the page published by GitHub Pages, and
 `CLAUDE.md` is guidance for AI agents working in this repo.
 
 Adding a config file means putting it here **and** adding it to the `TARGETS`
