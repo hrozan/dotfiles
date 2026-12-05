@@ -1,0 +1,28 @@
+# This repo is PUBLIC (it publishes https://hrozan.github.io/dotfiles/).
+# Anything committed here is published. Never add:
+#
+#   ~/.config/gh/hosts.yml        gh's host entry / OAuth token
+#   ~/.config/github-copilot/     copilot credentials
+#   ~/.config/1Password/          1Password client state
+#   ~/.ssh/, ~/.gnupg/, ~/.aws/   keys and cloud credentials
+#   ~/.npmrc, ~/.netrc            registry and host tokens
+#
+# The patterns below are a guard in case a copy of one is ever made inside
+# the repo by mistake. They are not a substitute for not adding them.
+hosts.yml
+.credentials.json
+.netrc
+.npmrc
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Machine-local overrides belong in $HOME, never here (see CLAUDE.md).
+.zshrc.local
+.gitconfig.local
+.gitconfig-work
+
+# install.sh's backups of files it displaced
+*.bak
+*.bak.*

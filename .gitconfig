@@ -46,3 +46,21 @@
 
 [diff]
   colorMoved = default
+
+# --- Machine-local overrides ------------------------------------------------
+# Anything host-specific goes here instead of in this file, so a `git pull`
+# never conflicts between the personal and the work machine. Missing files are
+# silently ignored by git, so both lines are safe on a machine without them.
+# On the work machine, put the work identity (and any signing key) in
+# ~/.gitconfig.local -- see gitconfig-work.example.
+[include]
+  path = ~/.gitconfig.local
+
+# Per-directory identity, for when work and personal repos share one machine:
+# the email below wins inside these trees, so a personal commit cannot carry a
+# work address, or the reverse. Both paths are listed because work repos may
+# live in either; adjust or drop whichever does not apply.
+[includeIf "gitdir:~/work/"]
+  path = ~/.gitconfig-work
+[includeIf "gitdir:~/Github/work/"]
+  path = ~/.gitconfig-work

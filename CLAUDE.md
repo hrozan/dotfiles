@@ -1,0 +1,123 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this repo is
+
+Personal dotfiles for Higor Rozan's development environment: a backup of the configs, and the way they are synced onto a personal and a work machine. There is no build, no test suite and no linter — the repo is the source of truth for a handful of config files that are **symlinked** into their expected locations by `install.sh`.
+
+Consequence: editing a file here changes the live configuration immediately. There is nothing to "deploy", but a broken edit breaks the shell or terminal on the next launch, so validate (below) before considering a change done.
+
+## Symlinks into the repo (verified live)
+
+| Repo file | Linked from | Status |
+| --- | --- | --- |
+| `zshrc.sh` | `~/.zshrc` | symlinked |
+| `zshenv.sh` | `~/.zshenv` | symlinked (read by *every* zsh, before `zshrc.sh`) |
+| `kitty.conf` | `~/.config/kitty/kitty.conf` | symlinked |
+| `starship.toml` | `~/.config/starship.toml` | symlinked |
+| `.gitconfig` | `~/.gitconfig` | symlinked |
+| `.ideavimrc` | `~/.ideavimrc` | symlinked |
+| `Powershell.ps1` | Windows `$PROFILE` | Windows-only, dormant on this machine |
+
+`run install.sh` after adding a config file to the repo — and add it to the `link` list in that script, or it is backed up but never linked.
+
+**Not in this repo, on purpose:**
+
+- The Neovim config is its own repo (`github.com/hrozan/nvim`, cloned to `~/.config/nvim` by `bootstrap.sh`).
+- `btop`, `ghostty` and `zed` configs are out of scope.
+- `~/.config/gh/config.yml` and `~/.claude/settings.json` were tracked until they were dropped on purpose: both tools rewrite their own config, and neither is worth syncing. Don't re-add them.
+- Nothing python is tracked or installed by the `Brewfile` any more (pyenv, pyenv-virtualenv, pipx, jupyterlab), and `zshrc.sh` no longer initialises pyenv. `duti`, `visual-studio-code` and `create-tauri-app` are likewise out.
+- `wez-term/` is tracked (it came from `main`) but deliberately **not** linked by `install.sh`: wezterm is not installed, and there is no `~/.config/wezterm`. It is a backup, not part of the sync, so `--check` says nothing about it.
+- `~/.config/atuin` and `~/.config/cagent` are leftovers from tools that are not installed; `~/.config/opencode` holds only a plugin `package.json`. Nothing there is worth tracking — don't "helpfully" add them.
+
+**This repo is public.** It publishes <https://hrozan.github.io/dotfiles/>, so everything committed is published. Before adding any file, read it and check for credentials. Never add `~/.config/gh/hosts.yml`, `~/.config/github-copilot/`, `~/.config/1Password/`, `~/.ssh/`, `~/.gnupg/`, `~/.aws/`, `~/.npmrc` or `~/.netrc`; `.gitignore` guards against a stray copy, and `_config.yml` keeps the published site to `index.md` alone.
+
+A tool that rewrites its own config (`gh config set`, Claude Code's `/config`) may replace the symlink with a regular file. Nothing breaks and nothing is lost — `--check` reports it as `a real file, not a link`, and the next `./install.sh` backs that file up and relinks.
+
+`--check` reports symlinks (missing, drifted, or replaced by a real file), Brewfile formulae and casks, the fonts `kitty.conf` pins, the Neovim checkout, and whether any credential file has become tracked. It never writes anything, and exits 1 on any problem, so it is safe in a pre-commit hook or CI. The Brewfile scan deliberately compares against `brew list` rather than calling `brew bundle check`, which aborts outright if the `npm` entry's node install is broken; cargo and npm entries are therefore not covered.
+
+The font check resolves each `postscript_name=` pin to a font file, treating `Name_Bold` as a variable-font instance of `Name`. It cannot verify that kitty itself resolves the instance — only `kitty +list-fonts --psnames`, which needs a terminal, can do that.
+
+**`install.sh` with no recognised flag links.** It rejects unknown options with exit 2 rather than falling through to linking — a copy of this script run from elsewhere will happily repoint every symlink at wherever that copy lives, so never run a copy in linking mode just to test it; use `--check`.
+
+## Commands
+
+```bash
+./bootstrap.sh              # fresh machine: homebrew -> rustup -> Brewfile -> links -> nvim -> zsh plugins
+./install.sh                # (re)create the symlinks; idempotent
+./install.sh --dry-run      # show what install.sh would change, write nothing
+./install.sh --check        # is this machine in sync? exits 1 if not
+brew bundle install --file=Brewfile    # restore packages
+brew bundle check  --file=Brewfile     # what is missing on this machine
+```
+
+Validating a change:
+
+```bash
+zsh -n zshrc.sh          # syntax-check the shell config without sourcing it
+bash -n install.sh       # same for the scripts
+exec zsh                 # reload the shell (or source ~/.zshrc)
+git config --list        # confirm git picks up .gitconfig changes
+```
+
+A config-only edit can be smoke-tested in isolation, without touching the live
+shell, by pointing `ZDOTDIR` at a copy:
+
+```bash
+mkdir -p /tmp/zt && cp zshrc.sh /tmp/zt/.zshrc && ZDOTDIR=/tmp/zt zsh -i -c true
+```
+
+Two `can't change option: zle` warnings from that command are expected and
+harmless — `fzf` and zsh-syntax-highlighting both want `zle`, which a non-tty
+shell has no use for.
+
+`brew bundle dump --force` re-adds `btop`, `ghostty` and `zed` if they are
+installed locally; prune them again before committing.
+
+`kitty` 0.49 has no config-check flag (`--debug-config` was removed). Reload and surface parse warnings from inside kitty with `load_config_file`: **ctrl+shift+f5**, or **⌃⌘,** on macOS. Bad directives are reported in a kitty warning window, not on stderr.
+
+## Machine-local overrides (personal vs. work)
+
+The tracked files are meant to be **byte-identical on every machine**; anything host-specific goes in one of three files that live in `$HOME` and are deliberately not in this repo, so a `git pull` can never conflict. zsh and git both ignore them silently when absent, so a fresh machine needs none of them.
+
+| File | Applies | For |
+| --- | --- | --- |
+| `~/.zshrc.local` | sourced by `zshrc.sh` | PATH, proxies, internal registries, work-only aliases |
+| `~/.gitconfig.local` | always, via `[include]` | the git identity of a whole machine |
+| `~/.gitconfig-work` | only inside the `includeIf "gitdir:"` trees at the bottom of `.gitconfig` (`~/work/`, `~/Github/work/`) | the git identity when work and personal repos share a machine |
+
+`zshrc.local.example` and `gitconfig-work.example` are the templates; `./install.sh` reports which overrides a machine has and prints the `cp` to create the missing ones. Order matters in `.gitconfig`: the include blocks sit at the end so they win over the personal `[user]` above them. Repos live in `~/Github`, and there is no `~/work` on the personal machine — adjust the `gitdir` patterns when the work machine's layout is known.
+
+Do not add machine-specific values to a tracked file, and do not commit the override files themselves; `.gitignore` guards against a stray copy inside the repo.
+
+## Platform split to keep in mind
+
+The configs target **macOS + Homebrew** (`/opt/homebrew` paths, `macos_titlebar_color`, `cmd+*` key maps), while `index.md` documents the original **Manjaro/`yay`** bootstrap. The two are not kept in sync; treat `index.md` as historical setup notes unless asked to update them.
+
+`_config.yml` (Jekyll `remote_theme`) exists only so GitHub Pages publishes `index.md` as a web page. Editing `index.md` edits that published page.
+
+## zshrc.sh structure
+
+Deliberately framework-free (no oh-my-zsh sourcing of `oh-my-zsh.sh`), but it still sources two plugins out of an existing `~/.oh-my-zsh` checkout: `plugins/z/z.plugin.zsh` and `custom/plugins/zsh-syntax-highlighting`. Both are guarded by `[[ -f ... ]]`, so a missing checkout degrades silently.
+
+Order matters in three places:
+
+- `compinit` runs cached (`-C`) unless `~/.zcompdump` is older than 24h — don't replace it with a plain `compinit`.
+- nvm is **lazy**: `nvm`, `node`, `npm`, `npx` and `yarn` are shell functions that unset themselves, source nvm, then re-dispatch. Anything that calls node tooling at startup defeats this. `NVM_DIR` is `~/.nvm` and the scripts are sourced from `$BREW_PREFIX/opt/nvm` — do not collapse the two: Homebrew's own caveat warns that an `NVM_DIR` inside its prefix is destroyed when the formula is upgraded. The bash completion nvm ships needs `bashcompinit` loaded first, or zsh errors with `compdef: _comps: assignment to invalid subscript range`.
+- `~/.zshrc.local` is sourced near the end, then zsh-syntax-highlighting **last**.
+
+Paths are resolved through `$BREW_PREFIX` (probed by `stat`, not by running `brew --prefix`, to keep startup subprocess-free) and `$HOME`, so the file works on Apple silicon, Intel and Linuxbrew, and on a machine with a different username. Keep it that way — no `/opt/homebrew` or `/Users/hrozan` literals.
+
+Known wart: Docker Desktop appends its own block (an `fpath` line plus an unguarded `compinit`) to the end of this file when it updates, which undoes the cached-`compinit` optimization. The Docker completions `fpath` is already handled portably in the completion section, so just delete the appended block.
+
+## kitty.conf structure
+
+- **Theme**: Moonfly, hand-inlined rather than using kitty's `include`. It is chosen to match the Neovim colorscheme from the same upstream — change both together or they drift.
+- **Fonts**: Cascadia Code NF is a variable font, so each style is pinned by `postscript_name=` and `font_features ... +calt` is repeated per instance. Switching fonts means revisiting all eight of those lines.
+- **`cmd+shift+t`** (right-side panel) is a `combine :` that first runs `goto_layout splits`, because `--location=vsplit` is only honoured by the `splits` layout. `enabled_layouts` is intentionally unset (= all layouts available); setting it without including `splits` breaks this binding.
+- Tab bindings assume the index is visible — `tab_title_template` prints `{index}:` so that `cmd+1..9` → `goto_tab N` is unambiguous. Keep them consistent.
+
+## Commit conventions
+
+Short imperative subjects, no prefix scheme enforced (`Add cmd+shift+t to open a right-side panel`, `Fix docker setup commands`); some older commits use `feat:`. Work happens on topic branches off `main` and lands via pull request.
