@@ -32,7 +32,13 @@ Consequence: editing a file here changes the live configuration immediately. The
 
 **This repo is public.** It publishes <https://hrozan.github.io/dotfiles/>, so everything committed is published. Before adding any file, read it and check for credentials. Never add `~/.config/gh/hosts.yml`, `~/.config/github-copilot/`, `~/.config/1Password/`, `~/.ssh/`, `~/.gnupg/`, `~/.aws/`, `~/.npmrc` or `~/.netrc`; `.gitignore` guards against a stray copy, and `_config.yml` keeps the published site to `index.md` alone.
 
-A tool that rewrites its own config (`gh config set`, Claude Code's `/config`) may replace the symlink with a regular file. Nothing breaks and nothing is lost — the next `./install.sh` backs that file up and relinks, and `--dry-run` shows it as `backup -> ...` beforehand.
+A tool that rewrites its own config (`gh config set`, Claude Code's `/config`) may replace the symlink with a regular file. Nothing breaks and nothing is lost — `--check` reports it as `a real file, not a link`, and the next `./install.sh` backs that file up and relinks.
+
+`--check` reports symlinks (missing, drifted, or replaced by a real file), Brewfile formulae and casks, the fonts `kitty.conf` pins, the Neovim checkout, and whether any credential file has become tracked. It never writes anything, and exits 1 on any problem, so it is safe in a pre-commit hook or CI. The Brewfile scan deliberately compares against `brew list` rather than calling `brew bundle check`, which aborts outright if the `npm` entry's node install is broken; cargo and npm entries are therefore not covered.
+
+The font check resolves each `postscript_name=` pin to a font file, treating `Name_Bold` as a variable-font instance of `Name`. It cannot verify that kitty itself resolves the instance — only `kitty +list-fonts --psnames`, which needs a terminal, can do that.
+
+**`install.sh` with no recognised flag links.** It rejects unknown options with exit 2 rather than falling through to linking — a copy of this script run from elsewhere will happily repoint every symlink at wherever that copy lives, so never run a copy in linking mode just to test it; use `--check`.
 
 ## Commands
 
@@ -40,6 +46,7 @@ A tool that rewrites its own config (`gh config set`, Claude Code's `/config`) m
 ./bootstrap.sh              # fresh machine: homebrew -> rustup -> Brewfile -> links -> nvim -> zsh plugins
 ./install.sh                # (re)create the symlinks; idempotent
 ./install.sh --dry-run      # show what install.sh would change, write nothing
+./install.sh --check        # is this machine in sync? exits 1 if not
 brew bundle install --file=Brewfile    # restore packages
 brew bundle check  --file=Brewfile     # what is missing on this machine
 ```
