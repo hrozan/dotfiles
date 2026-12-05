@@ -58,6 +58,20 @@ installed locally; prune them again before committing.
 
 `kitty` 0.49 has no config-check flag (`--debug-config` was removed). Reload and surface parse warnings from inside kitty with `load_config_file`: **ctrl+shift+f5**, or **⌃⌘,** on macOS. Bad directives are reported in a kitty warning window, not on stderr.
 
+## Machine-local overrides (personal vs. work)
+
+The tracked files are meant to be **byte-identical on every machine**; anything host-specific goes in one of three files that live in `$HOME` and are deliberately not in this repo, so a `git pull` can never conflict. zsh and git both ignore them silently when absent, so a fresh machine needs none of them.
+
+| File | Applies | For |
+| --- | --- | --- |
+| `~/.zshrc.local` | sourced by `zshrc.sh` | PATH, proxies, internal registries, work-only aliases |
+| `~/.gitconfig.local` | always, via `[include]` | the git identity of a whole machine |
+| `~/.gitconfig-work` | only inside the `includeIf "gitdir:"` trees at the bottom of `.gitconfig` (`~/work/`, `~/Github/work/`) | the git identity when work and personal repos share a machine |
+
+`zshrc.local.example` and `gitconfig-work.example` are the templates; `./install.sh` reports which overrides a machine has and prints the `cp` to create the missing ones. Order matters in `.gitconfig`: the include blocks sit at the end so they win over the personal `[user]` above them. Repos live in `~/Github`, and there is no `~/work` on the personal machine — adjust the `gitdir` patterns when the work machine's layout is known.
+
+Do not add machine-specific values to a tracked file, and do not commit the override files themselves; `.gitignore` guards against a stray copy inside the repo.
+
 ## Platform split to keep in mind
 
 The configs target **macOS + Homebrew** (`/opt/homebrew` paths, `macos_titlebar_color`, `cmd+*` key maps), while `index.md` documents the original **Manjaro/`yay`** bootstrap. The two are not kept in sync; treat `index.md` as historical setup notes unless asked to update them.
@@ -70,8 +84,8 @@ Deliberately framework-free (no oh-my-zsh sourcing of `oh-my-zsh.sh`), but it st
 
 Order matters in three places:
 - `compinit` runs cached (`-C`) unless `~/.zcompdump` is older than 24h — don't replace it with a plain `compinit`.
-- nvm is **lazy**: `nvm`, `node`, `npm`, `npx` and `yarn` are shell functions that unset themselves, source nvm, then re-dispatch. Anything that calls node tooling at startup defeats this.
-- zsh-syntax-highlighting must be sourced **last**.
+- nvm is **lazy**: `nvm`, `node`, `npm`, `npx` and `yarn` are shell functions that unset themselves, source nvm, then re-dispatch. Anything that calls node tooling at startup defeats this. `NVM_DIR` is `~/.nvm` and the scripts are sourced from `$BREW_PREFIX/opt/nvm` — do not collapse the two: Homebrew's own caveat warns that an `NVM_DIR` inside its prefix is destroyed when the formula is upgraded. The bash completion nvm ships needs `bashcompinit` loaded first, or zsh errors with `compdef: _comps: assignment to invalid subscript range`.
+- `~/.zshrc.local` is sourced near the end, then zsh-syntax-highlighting **last**.
 
 Paths are resolved through `$BREW_PREFIX` (probed by `stat`, not by running `brew --prefix`, to keep startup subprocess-free) and `$HOME`, so the file works on Apple silicon, Intel and Linuxbrew, and on a machine with a different username. Keep it that way — no `/opt/homebrew` or `/Users/hrozan` literals.
 

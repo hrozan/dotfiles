@@ -1,0 +1,24 @@
+# Example work git identity. Copy to ONE of these, depending on the machine:
+#
+#   ~/.gitconfig.local    always applied -- use this on the work machine,
+#                         where every repo is a work repo
+#   ~/.gitconfig-work     applied only inside the work trees configured by the
+#                         includeIf rules at the bottom of .gitconfig -- use
+#                         this when work and personal repos share a machine
+#
+# Neither file is tracked in this repo. Missing ones are ignored by git.
+
+[user]
+  email = your.name@company.example.com
+  name = Higor Rozan
+  # Commit signing, if the employer requires it:
+  # signingkey = ~/.ssh/id_work.pub
+
+# [commit]
+#   gpgsign = true
+# [gpg]
+#   format = ssh
+
+# Rewrite employer URLs to go over SSH, for example:
+# [url "git@github.com:company/"]
+#   insteadOf = https://github.com/company/

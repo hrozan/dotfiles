@@ -58,9 +58,20 @@ link starship.toml "$HOME/.config/starship.toml"
 echo
 echo "$linked linked, $skipped already correct, $backed_up backed up"
 
-# Machine-specific settings belong outside the repo, so a pull never conflicts:
-#   ~/.zshrc.local       (not yet sourced — see Phase 2)
-#   ~/.gitconfig-work    (not yet included — see Phase 2)
-if [[ ! -f $HOME/.zshrc.local ]]; then
-  echo "Note: no ~/.zshrc.local on this machine (for host-specific shell setup)."
-fi
+# Machine-specific settings live outside the repo, so a pull never conflicts
+# between machines. zshrc.sh and .gitconfig already source these if present;
+# git and zsh both ignore them silently when absent.
+report_override() {
+  local target="$1" example="$2" what="$3"
+  if [[ -f $target ]]; then
+    say "${target/#$HOME/~}" "present ($what)"
+  else
+    say "${target/#$HOME/~}" "absent  -> cp $example ${target/#$HOME/~}"
+  fi
+}
+
+echo
+echo "Machine-local overrides (not tracked in this repo):"
+report_override "$HOME/.zshrc.local"    "$DOTFILES/zshrc.local.example"    "host-specific shell setup"
+report_override "$HOME/.gitconfig.local" "$DOTFILES/gitconfig-work.example" "git identity for this machine"
+report_override "$HOME/.gitconfig-work"  "$DOTFILES/gitconfig-work.example" "git identity inside work trees"

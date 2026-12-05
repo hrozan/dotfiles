@@ -1,0 +1,9 @@
+# Machine-local overrides live in $HOME, never in this repo. These patterns are
+# a guard in case a copy is ever made inside the repo by mistake.
+.zshrc.local
+.gitconfig.local
+.gitconfig-work
+
+# install.sh's backups of files it displaced
+*.bak
+*.bak.*

@@ -1,0 +1,21 @@
+# Example ~/.zshrc.local -- machine-specific shell setup.
+#
+#   cp zshrc.local.example ~/.zshrc.local
+#
+# This file is NOT tracked in the dotfiles repo, by design: it is where
+# everything that differs between the personal and the work machine lives, so
+# that zshrc.sh stays byte-identical on both and `git pull` never conflicts.
+# zshrc.sh sources it near the end, so it can override anything above.
+#
+# Typical contents on a work machine:
+
+# export PATH="$HOME/.company-tools/bin:$PATH"
+# export NPM_CONFIG_REGISTRY="https://npm.internal.example.com"
+# export HTTPS_PROXY="http://proxy.internal.example.com:8080"
+# export AWS_PROFILE=work
+
+# Work-only aliases
+# alias vpn='sudo openconnect --background vpn.internal.example.com'
+
+# Anything an installer wants to append to your shell config belongs here too,
+# rather than in the tracked zshrc.sh.
