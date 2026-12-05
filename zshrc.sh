@@ -83,12 +83,6 @@ for __nvm_cmd in nvm node npm npx yarn; do
 done
 unset __nvm_cmd
 
-# --- pyenv ---
-if command -v pyenv 1>/dev/null 2>&1; then
-  eval "$(pyenv init --path)"
-  eval "$(pyenv init -)"
-fi
-
 # --- Machine-local overrides -----------------------------------------------
 # Host-specific setup (work proxies, internal registries, extra PATH entries)
 # belongs in ~/.zshrc.local, which is NOT in this repo. Sourced here, near the

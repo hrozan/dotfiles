@@ -23,19 +23,12 @@ brew "neovim"              # config lives in github.com/hrozan/nvim
 # --- Languages / toolchains -------------------------------------------------
 brew "nvm"                 # lazy-loaded in zshrc.sh
 brew "node"
-brew "pyenv"               # initialised in zshrc.sh
-brew "pyenv-virtualenv"
-brew "pipx"
-brew "jupyterlab"
 brew "cmake"
 brew "clang-format"
 
 # --- Containers -------------------------------------------------------------
 brew "container"           # Apple container CLI, on PATH via zshrc.sh
 brew "lazydocker"          # backs `lad`
-
-# --- macOS utilities --------------------------------------------------------
-brew "duti"                # default-app associations
 
 # --- Libraries (explicit so a fresh install matches this machine) -----------
 brew "openssl@3", link: true
@@ -49,14 +42,15 @@ cask "kitty"                        # configured by kitty.conf
 cask "font-cascadia-code-nf"        # REQUIRED by kitty.conf's postscript_name pins
 cask "font-jetbrains-mono-nerd-font"
 cask "docker-desktop"
-cask "visual-studio-code"
 cask "vlc"
 
 # --- Language-manager packages ----------------------------------------------
-cargo "create-tauri-app"
 cargo "nvim-mcp"
 npm "markdownlint-cli"
 
-# Deliberately NOT tracked here: btop, ghostty, zed.
-# `brew bundle dump --force` will re-add them if they are installed locally;
-# remove them again before committing.
+# Deliberately NOT tracked here, even though some are still installed on this
+# machine: btop, ghostty, zed, visual-studio-code, duti, create-tauri-app, and
+# everything python (pyenv, pyenv-virtualenv, pipx, jupyterlab).
+#
+# `brew bundle dump --force` re-adds whatever is installed locally, so prune
+# this list again before committing, or a dump will quietly bring them back.

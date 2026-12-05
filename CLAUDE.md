@@ -14,8 +14,6 @@ Consequence: editing a file here changes the live configuration immediately. The
 | --- | --- | --- |
 | `zshrc.sh` | `~/.zshrc` | symlinked |
 | `zshenv.sh` | `~/.zshenv` | symlinked (read by *every* zsh, before `zshrc.sh`) |
-| `gh/config.yml` | `~/.config/gh/config.yml` | symlinked — `hosts.yml` is deliberately **not** tracked |
-| `claude/settings.json` | `~/.claude/settings.json` | symlinked |
 | `kitty.conf` | `~/.config/kitty/kitty.conf` | symlinked |
 | `starship.toml` | `~/.config/starship.toml` | symlinked |
 | `.gitconfig` | `~/.gitconfig` | symlinked |
@@ -28,6 +26,8 @@ Consequence: editing a file here changes the live configuration immediately. The
 
 - The Neovim config is its own repo (`github.com/hrozan/nvim`, cloned to `~/.config/nvim` by `bootstrap.sh`).
 - `btop`, `ghostty` and `zed` configs are out of scope.
+- `~/.config/gh/config.yml` and `~/.claude/settings.json` were tracked until they were dropped on purpose: both tools rewrite their own config, and neither is worth syncing. Don't re-add them.
+- Nothing python is tracked or installed by the `Brewfile` any more (pyenv, pyenv-virtualenv, pipx, jupyterlab), and `zshrc.sh` no longer initialises pyenv. `duti`, `visual-studio-code` and `create-tauri-app` are likewise out.
 - `wez-term/` is tracked (it came from `main`) but deliberately **not** linked by `install.sh`: wezterm is not installed, and there is no `~/.config/wezterm`. It is a backup, not part of the sync, so `--check` says nothing about it.
 - `~/.config/atuin` and `~/.config/cagent` are leftovers from tools that are not installed; `~/.config/opencode` holds only a plugin `package.json`. Nothing there is worth tracking — don't "helpfully" add them.
 

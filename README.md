@@ -47,8 +47,6 @@ pins, the Neovim checkout, and that no credential file has become tracked.
 | `.ideavimrc` | `~/.ideavimrc` |
 | `kitty.conf` | `~/.config/kitty/kitty.conf` |
 | `starship.toml` | `~/.config/starship.toml` |
-| `gh/config.yml` | `~/.config/gh/config.yml` |
-| `claude/settings.json` | `~/.claude/settings.json` |
 
 `Brewfile` pins the packages. `Powershell.ps1` is for Windows and is not
 linked on macOS. `wez-term/` is kept as a backup but not linked either —
@@ -101,3 +99,7 @@ substitute for reading a file before adding it.
   again before committing.
 - **atuin, cagent, opencode** — leftover config directories for tools that are
   not installed, or that keep no real configuration.
+- **gh and Claude Code settings** — `~/.config/gh/config.yml` and
+  `~/.claude/settings.json` were tracked for a while and are not any more. Both
+  tools rewrite their own config, and neither is worth syncing between
+  machines; they stay as plain local files.

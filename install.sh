@@ -25,7 +25,6 @@ case "${1:-}" in
 esac
 
 # The one source of truth for what goes where: "<repo path>:<target>".
-# gh's hosts.yml is deliberately absent -- that is where its token lives.
 TARGETS=(
   "zshrc.sh:$HOME/.zshrc"
   "zshenv.sh:$HOME/.zshenv"
@@ -33,8 +32,6 @@ TARGETS=(
   ".ideavimrc:$HOME/.ideavimrc"
   "kitty.conf:$HOME/.config/kitty/kitty.conf"
   "starship.toml:$HOME/.config/starship.toml"
-  "gh/config.yml:$HOME/.config/gh/config.yml"
-  "claude/settings.json:$HOME/.claude/settings.json"
 )
 
 # Files that must never be committed to this repo, which is public.
