@@ -25,15 +25,27 @@ for p in /opt/homebrew /usr/local; do
   [[ -x $p/bin/brew ]] && eval "$("$p/bin/brew" shellenv)" && break
 done
 
-# --- 2. Packages ------------------------------------------------------------
+# --- 2. Rust ----------------------------------------------------------------
+# Must precede the Brewfile: its `cargo "..."` entries are installed with
+# cargo, which rustup provides. rustup is not a Homebrew formula here -- it
+# installs itself into ~/.cargo, which zshenv.sh puts on PATH.
+step "Rust (rustup)"
+if command -v cargo >/dev/null 2>&1; then
+  echo "already installed: $(command -v cargo)"
+else
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+  . "$HOME/.cargo/env"
+fi
+
+# --- 3. Packages ------------------------------------------------------------
 step "Packages (Brewfile)"
 brew bundle install --file="$DOTFILES/Brewfile"
 
-# --- 3. Symlinks ------------------------------------------------------------
+# --- 4. Symlinks ------------------------------------------------------------
 step "Symlinks"
 "$DOTFILES/install.sh"
 
-# --- 4. Neovim config (its own repo) ---------------------------------------
+# --- 5. Neovim config (its own repo) ---------------------------------------
 # Cloned over HTTPS so this works before an SSH key exists on the machine.
 # Switch the remote to SSH afterwards if you want to push:
 #   git -C ~/.config/nvim remote set-url origin git@github.com:hrozan/nvim.git
@@ -44,7 +56,7 @@ else
   git clone https://github.com/hrozan/nvim.git "$HOME/.config/nvim"
 fi
 
-# --- 5. zsh plugins ---------------------------------------------------------
+# --- 6. zsh plugins ---------------------------------------------------------
 # zshrc.sh sources two files from an oh-my-zsh checkout (the `z` plugin and
 # zsh-syntax-highlighting) but does not load the framework itself. Both are
 # guarded by [[ -f ]], so a missing checkout degrades silently instead of
