@@ -101,6 +101,7 @@ The configs target **macOS + Homebrew** (`/opt/homebrew` paths, `macos_titlebar_
 Deliberately framework-free (no oh-my-zsh sourcing of `oh-my-zsh.sh`), but it still sources two plugins out of an existing `~/.oh-my-zsh` checkout: `plugins/z/z.plugin.zsh` and `custom/plugins/zsh-syntax-highlighting`. Both are guarded by `[[ -f ... ]]`, so a missing checkout degrades silently.
 
 Order matters in three places:
+
 - `compinit` runs cached (`-C`) unless `~/.zcompdump` is older than 24h — don't replace it with a plain `compinit`.
 - nvm is **lazy**: `nvm`, `node`, `npm`, `npx` and `yarn` are shell functions that unset themselves, source nvm, then re-dispatch. Anything that calls node tooling at startup defeats this. `NVM_DIR` is `~/.nvm` and the scripts are sourced from `$BREW_PREFIX/opt/nvm` — do not collapse the two: Homebrew's own caveat warns that an `NVM_DIR` inside its prefix is destroyed when the formula is upgraded. The bash completion nvm ships needs `bashcompinit` loaded first, or zsh errors with `compdef: _comps: assignment to invalid subscript range`.
 - `~/.zshrc.local` is sourced near the end, then zsh-syntax-highlighting **last**.

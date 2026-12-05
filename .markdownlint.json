@@ -1,0 +1,5 @@
+{
+  "comment": "Config for the markdownlint-cli in the Brewfile. Line length is a style choice here: tables and prose wrap where they read best.",
+  "MD013": false,
+  "MD033": false
+}
