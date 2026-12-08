@@ -1,0 +1,116 @@
+# Moonfly theme for leaf, the terminal Markdown viewer.
+# Upstream palette: https://github.com/bluz71/vim-moonfly-colors
+# Same upstream as kitty.conf and the Neovim colorscheme. The Markdown colors
+# follow Moonfly's treesitter groups (@markup.*), so a file reads the same in
+# leaf as in Neovim.
+#
+# leaf can't load a custom syntax theme for code blocks. It only ships
+# syntect's built-in ones, so code inside fences keeps base16-ocean.dark.
+
+base = "ocean"
+syntax = "base16-ocean.dark"
+
+[ui]
+toc_bg = "#121212"                 # grey7
+toc_border = "#2e2e2e"             # grey18, FloatBorder
+content_bg = "#080808"             # kitty background
+scrollbar_hover = "#80a0ff"        # blue
+status_bg = "#121212"
+status_separator = "#626262"       # grey39
+status_brand_fg = "#080808"
+status_brand_bg = "#80a0ff"        # same as kitty's active tab
+status_filename_fg = "#c6c6c6"
+status_filename_bg = "#323437"     # grey0, kitty's inactive tab
+status_watch_fg = "#36c692"        # emerald
+status_watch_bg = "#314940"        # mineral
+status_reloaded_fg = "#080808"
+status_reloaded_bg = "#36c692"
+status_search_fg = "#e3c78a"       # yellow
+status_search_bg = "#323437"
+status_success_fg = "#8cc85f"      # green
+status_success_bg = "#314940"
+status_warning_fg = "#e3c78a"
+status_error_fg = "#ff5d5d"        # red
+status_error_bg = "#2e2e2e"
+status_shortcut_fg = "#949494"     # grey58
+status_percent_fg = "#80a0ff"
+status_dot_fg = "#626262"
+toc_hover_fg = "#e4e4e4"           # grey89
+toc_header_fg = "#949494"
+toc_active_bg = "#323437"          # Visual
+toc_inactive_bg = "#121212"
+toc_accent = "#80a0ff"
+toc_index_inactive = "#626262"
+toc_primary_active = "#e4e4e4"
+toc_primary_inactive = "#c6c6c6"
+toc_secondary_inactive = "#626262"
+toc_secondary_text_active = "#b2b2b2"   # grey70
+toc_secondary_text_inactive = "#949494"
+
+[markdown]
+search_highlight_bg = "#373c4d"    # Search (grey1)
+search_match_bg = "#f09479"        # CurSearch (coral)
+code_gutter = "#626262"            # LineNr
+blockquote_marker = "#626262"
+list_level_1 = "#e65e72"           # @markup.list (cranberry)
+list_level_2 = "#74b2ff"           # sky
+list_level_3 = "#cf87e8"           # violet
+ordered_list = "#e65e72"
+table_border = "#444444"           # grey27
+table_separator = "#3a3a3a"        # grey23
+table_header = "#74b2ff"
+table_cell = "#c6c6c6"
+heading_1 = "#adadf3"              # @markup.heading.1.markdown (lavender)
+heading_2 = "#adadf3"              # @markup.heading.2.markdown (lavender)
+heading_3 = "#79dac8"              # @markup.heading.3.markdown (turquoise)
+heading_4 = "#de935f"              # @markup.heading.4.markdown (orange)
+heading_other = "#74b2ff"          # @markup.heading.5.markdown (sky)
+heading_underline = "#3a3a3a"
+code_frame = "#444444"
+code_label = "#949494"
+inline_code_fg = "#c6c684"         # @markup.raw -> String (khaki)
+inline_code_bg = "#1c1c1c"         # grey11
+rule = "#444444"
+link_icon = "#8cc85f"              # @markup.link (green)
+link_text = "#8cc85f"
+link_hover = "#ae81ff"             # @markup.link.url (purple)
+blockquote_text = "#949494"        # @markup.quote (grey58)
+text = "#c6c6c6"                   # Normal
+strong_text = "#e196a2"            # @markup.strong (orchid)
+latex_inline_fg = "#74b2ff"        # @markup.math (sky)
+latex_inline_bg = "#1c1c1c"
+latex_block_fg = "#74b2ff"
+mermaid_keyword = "#cf87e8"        # Statement (violet)
+mermaid_arrow = "#e65e72"          # Operator (cranberry)
+mermaid_label = "#c6c684"          # String (khaki)
+mermaid_block_fg = "#c6c6c6"
+mark_fg = "#e4e4e4"
+mark_bg = "#373c4d"
+task_checked = "#79dac8"           # @markup.list.checked (turquoise)
+task_unchecked = "#80a0ff"         # @markup.list.unchecked (blue)
+alert_note = "#74b2ff"             # DiagnosticInfo
+alert_tip = "#79dac8"              # DiagnosticHint
+alert_important = "#cf87e8"
+alert_warning = "#e3c78a"          # DiagnosticWarn
+alert_caution = "#ff5d5d"          # DiagnosticError
+footnote_ref = "#80a0ff"
+footnote_text = "#b2b2b2"
+
+[diff]
+add_fg = "#8cc85f"                 # diffAdded
+add_bg = "#314940"                 # DiffAdd (mineral)
+del_fg = "#ff5d5d"                 # diffRemoved
+del_bg = "#2e2e2e"                 # DiffDelete (grey18)
+context_fg = "#c6c6c6"
+hunk_header_fg = "#74b2ff"         # diffLine (sky)
+filename_fg = "#e4e4e4"
+frame_fg = "#444444"
+tree_active = "#80a0ff"
+intra_add = "#36c692"
+intra_del = "#ff5189"
+meta_note_fg = "#949494"
+meta_note_bg = "#1c1c1c"
+meta_note_sigil_fg = "#626262"
+file_separator_fg = "#c6c6c6"
+tree_tag_change = "#74b2ff"        # GitSignsChange (sky)
+tree_tag_renamed = "#cf87e8"

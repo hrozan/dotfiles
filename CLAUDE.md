@@ -16,6 +16,8 @@ Consequence: editing a file here changes the live configuration immediately. The
 | `zshenv.sh` | `~/.zshenv` | symlinked (read by *every* zsh, before `zshrc.sh`) |
 | `kitty.conf` | `~/.config/kitty/kitty.conf` | symlinked |
 | `starship.toml` | `~/.config/starship.toml` | symlinked |
+| `leaf/config.toml` | `~/.config/leaf/config.toml` | symlinked |
+| `leaf/themes/moonfly.toml` | `~/.config/leaf/themes/moonfly.toml` | symlinked |
 | `.gitconfig` | `~/.gitconfig` | symlinked |
 | `.ideavimrc` | `~/.ideavimrc` | symlinked |
 | `Powershell.ps1` | Windows `$PROFILE` | Windows-only, dormant on this machine |
@@ -117,6 +119,14 @@ Known wart: Docker Desktop appends its own block (an `fpath` line plus an unguar
 - **Fonts**: Cascadia Code NF is a variable font, so each style is pinned by `postscript_name=` and `font_features ... +calt` is repeated per instance. Switching fonts means revisiting all eight of those lines.
 - **`cmd+shift+t`** (right-side panel) is a `combine :` that first runs `goto_layout splits`, because `--location=vsplit` is only honoured by the `splits` layout. `enabled_layouts` is intentionally unset (= all layouts available); setting it without including `splits` breaks this binding.
 - Tab bindings assume the index is visible — `tab_title_template` prints `{index}:` so that `cmd+1..9` → `goto_tab N` is unambiguous. Keep them consistent.
+
+## leaf/ structure
+
+- `leaf` is the terminal Markdown viewer (Homebrew formula `leaf-markdown-viewer`; the `leaf` formula is an unrelated reloader).
+- Files are linked one by one, not the whole `~/.config/leaf` directory, so untracked themes there (e.g. an old `catppuccin-mocha.toml`) stay local.
+- `themes/moonfly.toml` is the third place Moonfly lives, after `kitty.conf` and the Neovim colorscheme. Its Markdown colors follow Moonfly's `@markup.*` treesitter groups; change it together with the other two.
+- `config.toml` selects it by name (`theme = "moonfly"`), which leaf resolves from `~/.config/leaf/themes/`. leaf only ships syntect's built-in syntax themes, so fenced code keeps `base16-ocean.dark`.
+- Validate a theme edit without touching the live config: `XDG_CONFIG_HOME=<tmp dir with leaf/ symlinked> leaf --inline ansi file.md`. A bad color value makes leaf exit with an error, but a misspelt key is silently ignored (the base preset's color shows instead), so check key names against upstream's `gruvbox.toml`.
 
 ## Commit conventions
 

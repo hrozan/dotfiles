@@ -19,6 +19,7 @@ brew "git-delta"           # required by .gitconfig (pager + diffFilter)
 
 # --- Editor -----------------------------------------------------------------
 brew "neovim"              # config lives in github.com/hrozan/nvim
+brew "leaf-markdown-viewer" # `leaf` Markdown viewer, configured by leaf/
 
 # --- Languages / toolchains -------------------------------------------------
 brew "nvm"                 # lazy-loaded in zshrc.sh
