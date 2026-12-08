@@ -1,0 +1,13 @@
+# leaf, the terminal Markdown viewer (brew "leaf-markdown-viewer").
+# Every setting is optional; `leaf --config reset` writes the fully documented
+# defaults. Command-line flags win over this file.
+
+# Moonfly, to match kitty.conf and Neovim. Resolved by name from
+# ~/.config/leaf/themes/moonfly.toml, so `leaf --theme moonfly` and the
+# Shift+T picker find it too.
+theme = "moonfly"
+
+# Ctrl+E opens the file in Neovim at the first visible line, centred.
+editor = 'nvim +{$line} +"normal! zz"'
+
+watch = false

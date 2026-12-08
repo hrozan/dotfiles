@@ -32,6 +32,8 @@ TARGETS=(
   ".ideavimrc:$HOME/.ideavimrc"
   "kitty.conf:$HOME/.config/kitty/kitty.conf"
   "starship.toml:$HOME/.config/starship.toml"
+  "leaf/config.toml:$HOME/.config/leaf/config.toml"
+  "leaf/themes/moonfly.toml:$HOME/.config/leaf/themes/moonfly.toml"
 )
 
 # Files that must never be committed to this repo, which is public.
