@@ -33,7 +33,9 @@ brew "lazydocker"          # backs `lad`
 
 # --- Casks ------------------------------------------------------------------
 cask "kitty"                        # configured by kitty.conf
+cask "ghostty"                      # configured by ghostty/config
 cask "font-cascadia-code-nf"        # REQUIRED by kitty.conf's postscript_name pins
+                                    # and by ghostty/config's font-family
 cask "font-jetbrains-mono-nerd-font"
 cask "docker-desktop"
 cask "vlc"

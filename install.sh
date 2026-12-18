@@ -31,6 +31,7 @@ TARGETS=(
   ".gitconfig:$HOME/.gitconfig"
   ".ideavimrc:$HOME/.ideavimrc"
   "kitty.conf:$HOME/.config/kitty/kitty.conf"
+  "ghostty/config:$HOME/.config/ghostty/config"
   "starship.toml:$HOME/.config/starship.toml"
   "leaf/config.toml:$HOME/.config/leaf/config.toml"
   "leaf/themes/moonfly.toml:$HOME/.config/leaf/themes/moonfly.toml"

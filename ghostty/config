@@ -1,0 +1,76 @@
+# Ghostty config, migrated from kitty.conf (~/.dotfiles/kitty.conf).
+# Keep the two in step by hand: there is no shared format.
+
+# --- Fonts ------------------------------------------------------------------
+# Cascadia Code NF is a variable font. kitty pins each instance by
+# postscript_name=; Ghostty names the same instances by style, so these four
+# lines are the equivalent of kitty's font_family/bold/italic/bold_italic.
+# Normal text runs at SemiBold (one step up from Regular) so the body weight
+# reads heavier; bold stays at true Bold so emphasis is still distinct.
+# Style names come from `ghostty +list-fonts`, e.g. "Regular Bold" is the
+# instance kitty calls CascadiaCodeNF-Regular_Bold.
+font-family            = Cascadia Code NF
+font-style             = Regular SemiBold
+font-style-bold        = Regular Bold
+font-style-italic      = Italic SemiBold Italic
+font-style-bold-italic = Italic Bold Italic
+font-size              = 13
+
+# Ligatures. Ghostty leaves "calt" on by default (kitty's
+# `disable_ligatures never` + per-instance `font_features +calt`); stated here
+# so the intent survives a font change.
+font-feature = calt
+
+# --- Theme ------------------------------------------------------------------
+# Moonfly, as shipped by Ghostty. Same upstream as the Neovim colorscheme
+# (github.com/bluz71/vim-moonfly-colors), so editor and terminal agree.
+# It sets background/foreground/cursor/selection and all 16 palette colors.
+theme = Moonfly
+
+# Ghostty's Moonfly has red as #ff5454; kitty's copy of the theme uses #ff5d5d.
+# Pinned to kitty's value so the two terminals look identical.
+palette = 1=#ff5d5d
+
+# Title bar painted with the background (kitty: macos_titlebar_color #080808).
+macos-titlebar-style = tabs
+
+# Split divider, standing in for kitty's active_border_color /
+# inactive_border_color. Ghostty has one divider color, not two.
+split-divider-color = #80a0ff
+
+# --- Tabs -------------------------------------------------------------------
+# cmd+1..9 jumps to that tab. Ghostty binds cmd+9 to last_tab by macOS
+# convention; kitty had goto_tab 9, so it is rebound here and "last tab" moves
+# to cmd+` (kitty's `map cmd+grave goto_tab -1`).
+keybind = super+9=goto_tab:9
+keybind = super+digit_9=goto_tab:9
+keybind = super+backquote=last_tab
+
+# Keyboard tab re-order (kitty: move_tab_backward / move_tab_forward)
+keybind = super+shift+arrow_left=move_tab:-1
+keybind = super+shift+arrow_right=move_tab:1
+
+# New tab opens next to the current one, in its working directory
+# (kitty: launch --type=tab --cwd=current --location=after).
+window-new-tab-position          = current
+window-inherit-working-directory = true
+keybind = ctrl+shift+t=new_tab
+
+# --- Side panel -------------------------------------------------------------
+# cmd+shift+t opens a split on the right, inheriting the cwd. Ghostty splits
+# natively, so kitty's `combine : goto_layout splits : launch --location=vsplit`
+# collapses to one action. Ghostty's own cmd+d still does the same thing.
+keybind = super+shift+t=new_split:right
+
+# --- Not carried over -------------------------------------------------------
+# Deliberately dropped, because Ghostty has no equivalent on macOS:
+#   * Tab bar styling - tab_bar_style powerline, tab_fade, the active/inactive
+#     tab colors, tab_bar_background, tab_bar_margin_height, tab_bar_min_tabs,
+#     tab_bar_show_new_tab_button, tab_title_template, tab_switch_strategy.
+#     Ghostty uses native macOS tabs, which are not styleable or templatable;
+#     that also means no "{index}:" prefix to read off for cmd+1..9.
+#   * url_color - Ghostty has no setting for the hovered-link color.
+#   * cmd+shift+e select_tab - no interactive tab picker on macOS
+#     (toggle_tab_overview is GTK-only).
+#   * allow_remote_control / listen_on - Ghostty has no control socket, so
+#     `kitten @`-style scripting of tabs and splits has no counterpart.
