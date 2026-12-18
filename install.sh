@@ -31,9 +31,13 @@ TARGETS=(
   ".gitconfig:$HOME/.gitconfig"
   ".ideavimrc:$HOME/.ideavimrc"
   "kitty.conf:$HOME/.config/kitty/kitty.conf"
+  "ghostty/config:$HOME/.config/ghostty/config"
   "starship.toml:$HOME/.config/starship.toml"
   "leaf/config.toml:$HOME/.config/leaf/config.toml"
   "leaf/themes/moonfly.toml:$HOME/.config/leaf/themes/moonfly.toml"
+  "rex/init.lua:$HOME/.config/rex/init.lua"
+  "rex/themes/moonfly.conf:$HOME/.config/rex/themes/moonfly.conf"
+  "rex/apply-appearance.sh:$HOME/.config/rex/apply-appearance.sh"
 )
 
 # Files that must never be committed to this repo, which is public.
@@ -148,6 +152,38 @@ check_fonts() {
   note "exact instance names need: kitty +list-fonts --psnames (requires a terminal)"
 }
 
+# Rex keeps font, theme, padding and cursor in the Mac app's preferences, not in
+# init.lua, so a symlink cannot carry them: rex/apply-appearance.sh pushes them
+# in over the control socket. That makes them the one part of this repo a fresh
+# machine does NOT get from ./install.sh, hence this check.
+check_rex() {
+  head2 "Rex appearance (app preferences, not a symlink)"
+  if [[ ! -d /Applications/Rex.app ]]; then
+    say "Rex.app" "absent — nothing to check"
+    note "not in Homebrew: the brew 'rex' formula is Rexify, an unrelated tool"
+    return
+  fi
+  local prefs="$HOME/Library/Preferences/com.superlogical.rex.plist"
+  if [[ ! -f $prefs ]]; then
+    fail "Rex preferences" "not written yet — launch Rex once, then run rex/apply-appearance.sh"
+    return
+  fi
+  local want_font="Cascadia Code NF" want_size=13
+  local font size theme
+  font="$(defaults read com.superlogical.rex Workspace.terminalFontName 2>/dev/null)"
+  size="$(defaults read com.superlogical.rex Workspace.terminalFontPointSize 2>/dev/null)"
+  theme="$(defaults read com.superlogical.rex Workspace.darkThemeID 2>/dev/null)"
+  [[ $font == "$want_font" ]] && say "font family" "ok ($font)" \
+    || fail "font family" "is '${font:-unset}', want '$want_font'"
+  [[ ${size%%.*} == "$want_size" ]] && say "font size" "ok (${size%%.*})" \
+    || fail "font size" "is '${size:-unset}', want $want_size"
+  case "$theme" in
+    custom-*) say "dark theme" "ok (imported custom theme)" ;;
+    *)        fail "dark theme" "is '${theme:-unset}', want the imported Moonfly (custom-*)" ;;
+  esac
+  note "fix with: ~/.config/rex/apply-appearance.sh (needs Settings > General > Remote Control ON)"
+}
+
 check_nvim() {
   head2 "Neovim config (separate repo)"
   if [[ -d $HOME/.config/nvim/.git ]]; then
@@ -183,7 +219,7 @@ check_overrides() {
 # --- main -------------------------------------------------------------------
 if [[ $MODE == check ]]; then
   echo "Checking this machine against $DOTFILES"
-  check_links; check_packages; check_fonts; check_nvim; check_secrets; check_overrides
+  check_links; check_packages; check_fonts; check_rex; check_nvim; check_secrets; check_overrides
   echo
   if [[ $problems -eq 0 ]]; then
     echo "In sync."
