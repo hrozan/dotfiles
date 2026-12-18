@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dotfiles — Higor Rozan’s macOS toolkit</title>
+  <link rel="stylesheet" href="catalog.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><b>&gt;_</b> hrozan<span>/</span>dotfiles</a>
+    <a href="https://github.com/hrozan/dotfiles">View on GitHub ↗</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <small>● &nbsp; macOS development environment</small>
+        <h1>My dotfiles<span>.</span></h1>
+        <p>The tools I use to write code, navigate the terminal and manage containers on my Mac.</p>
+      </div>
+      <svg viewBox="0 0 310 210" aria-hidden="true" class="mac">
+        <defs>
+          <path id="star" d="M0 -14Q1 -1 12 0Q1 1 0 14Q-1 1 -12 0Q-1 -1 0 -14" fill="#f958a5"/>
+        </defs>
+        <ellipse cx="161" cy="188" rx="120" ry="10" fill="#edd6e3"/>
+        <g stroke="#302937" stroke-width="4" stroke-linejoin="round">
+          <path fill="#df80ab" d="M101 160v13h130v-21M98 20h120q14 0 14 14v116q0 12-12 12H98Z"/>
+          <rect x="78" y="20" width="132" height="142" rx="12" fill="#ffb7d6"/>
+          <rect x="91" y="33" width="106" height="89" rx="12" fill="#483d50"/>
+          <path d="M159 142h34M218 115v24m7-24v24"/>
+          <path fill="#ffd8e9" d="M83 166h123l14 18v6H67v-6Z"/>
+          <path d="M67 184h153M89 173h111m-117 6h123" stroke-dasharray="6 4"/>
+          <path fill="#ffb7d6" d="M233 187q0-20 17-20t17 20Z"/>
+          <path fill="none" d="M250 167q18-20 1-27"/>
+        </g>
+        <path stroke="#ffd3e9" stroke-width="6" fill="none" stroke-linecap="round" d="M125 62v12m36-12v12m-34 14q16 18 32 0"/>
+        <path stroke="#ff80b6" stroke-width="5" d="M108 82h12m48 0h12"/>
+        <use href="#star" x="45" y="68"/><use href="#star" x="263" y="41"/>
+        <use href="#star" x="28" y="146"/><use href="#star" x="281" y="113"/>
+      </svg>
+    </section>
+    <section aria-labelledby="tools">
+      <div class="bar">
+        <h2 id="tools">Toolkit <output aria-live="polite"></output></h2>
+        <input type="search" aria-label="Search tools" placeholder="Search tools…">
+      </div>
+      <div id="filters" role="group" aria-label="Filter by category"></div>
+      <div id="grid"></div>
+      <noscript>Enable JavaScript to explore the catalog or see the package list below.</noscript>
+    </section>
+  </main>
+  <footer>
+    <p><strong>Automated setup</strong> · <code>bootstrap.sh</code> installs the tools and calls <code>install.sh</code> to link their settings.</p>
+    <a href="https://github.com/hrozan/dotfiles/blob/main/Brewfile">Package list ↗</a>
+    <a href="https://github.com/hrozan/dotfiles/blob/main/setup.md">Setup notes ↗</a>
+  </footer>
+</body>
+</html>

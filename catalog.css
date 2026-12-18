@@ -1,0 +1,55 @@
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  width: min(1100px, 90%);
+  background: #faf9fb;
+  color: #28252e;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+header, .bar, .hero { display: flex; align-items: center; justify-content: space-between }
+header { height: 84px }
+a { color: inherit; text-decoration: none; font-size: 14px; font-weight: 600 }
+a:hover { color: #ae2466 }
+.brand { display: flex; align-items: center; gap: 6px; font: bold 16px monospace }
+.brand span, h1 span { color: #e34190 }
+b { background: #302937; color: #ffafd5; border-radius: 10px; padding: 6px 8px; margin-right: 4px }
+.hero {
+  padding: 30px 6%;
+  border: 1px solid #eed5e1;
+  border-radius: 26px;
+  background: linear-gradient(95deg,#fff1f7 36%,transparent),
+    radial-gradient(#eac2d6 1px,transparent 1px) 0 0/16px 16px,#ffe6f2;
+}
+.mac { width: 36%; max-width: 340px }
+small { font: bold 12px monospace; text-transform: uppercase; letter-spacing: .08em; color: #a52866 }
+h1 { font-size: clamp(44px,7vw,84px); line-height: 1.08; letter-spacing: -.065em; margin: 12px 0 }
+p { margin: 0; color: #645f6b }
+.hero p { max-width: 470px; font-size: 18px }
+.bar { margin: 40px 0 18px; gap: 10px }
+h2 { margin: 0; font-size: 28px; letter-spacing: -.04em }
+output { font: 600 14px monospace; background: #eeeaf0; padding: 4px 8px; border-radius: 9px; vertical-align: middle }
+input, button, article { border: 1px solid #e5e1e8; border-radius: 12px; background: white }
+input, button { font-weight: 500; font-family: inherit; font-size: 14px; padding: 10px 16px; color: inherit }
+input { width: min(240px,48%) }
+#filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px }
+button { border-radius: 30px; cursor: pointer }
+button:hover { background: #ffe0ee }
+button[aria-pressed=true] { background: #332d39; color: white }
+:focus-visible { outline: 3px solid #cf387f; outline-offset: 2px }
+#grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit,minmax(min(300px,100%),1fr)) }
+article { padding: 22px; border-radius: 18px; box-shadow: 0 3px 6px #332d3905 }
+article svg { width: 44px; padding: 9px; background: #ffe6f1; color: #ae2968; border-radius: 13px; vertical-align: middle; margin-right: 13px }
+h3 { margin: 0 0 12px; letter-spacing: -.025em }
+article p, footer { font-size: 15px }
+footer { margin: 44px 0; border-top: 1px solid #e5e1e8; padding-top: 24px }
+footer a { display: inline-block; margin: 12px 20px 0 0 }
+@media(max-width:700px) {
+  .hero { flex-direction: column; padding: 28px 20px 12px }
+  .mac { width: 65%; margin-top: 14px }
+  .hero p { font-size: 16px }
+  small { font-size: 10px }
+  header { height: 68px }
+  .brand, header a { font-size: 12px }
+  button { padding: 8px 12px }
+  h2 { font-size: 22px }
+}

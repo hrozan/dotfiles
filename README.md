@@ -57,7 +57,8 @@ file has become tracked.
 
 `Brewfile` pins the packages. `Powershell.ps1` is for Windows and is not
 linked on macOS. `wez-term/` is kept as a backup but not linked either —
-wezterm is not installed here. `index.md` is the page published by GitHub Pages, and
+wezterm is not installed here. `index.html` is the page published by GitHub Pages.
+`setup.md` preserves manual setup notes, and
 `CLAUDE.md` is guidance for AI agents working in this repo.
 
 Adding a config file means putting it here **and** adding it to the `TARGETS`

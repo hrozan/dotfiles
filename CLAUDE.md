@@ -37,7 +37,7 @@ Consequence: editing a file here changes the live configuration immediately. The
 - `wez-term/` is tracked (it came from `main`) but deliberately **not** linked by `install.sh`: wezterm is not installed, and there is no `~/.config/wezterm`. It is a backup, not part of the sync, so `--check` says nothing about it.
 - `~/.config/atuin` and `~/.config/cagent` are leftovers from tools that are not installed; `~/.config/opencode` holds only a plugin `package.json`. Nothing there is worth tracking — don't "helpfully" add them.
 
-**This repo is public.** It publishes <https://hrozan.github.io/dotfiles/>, so everything committed is published. Before adding any file, read it and check for credentials. Never add `~/.config/gh/hosts.yml`, `~/.config/github-copilot/`, `~/.config/1Password/`, `~/.ssh/`, `~/.gnupg/`, `~/.aws/`, `~/.npmrc` or `~/.netrc`; `.gitignore` guards against a stray copy, and `_config.yml` keeps the published site to `index.md` alone.
+**This repo is public.** It publishes <https://hrozan.github.io/dotfiles/>, so everything committed is published. Before adding any file, read it and check for credentials. Never add `~/.config/gh/hosts.yml`, `~/.config/github-copilot/`, `~/.config/1Password/`, `~/.ssh/`, `~/.gnupg/`, `~/.aws/`, `~/.npmrc` or `~/.netrc`; `.gitignore` guards against a stray copy, and `_config.yml` keeps the published site to the catalog and its assets.
 
 A tool that rewrites its own config (`gh config set`, Claude Code's `/config`) may replace the symlink with a regular file. Nothing breaks and nothing is lost — `--check` reports it as `a real file, not a link`, and the next `./install.sh` backs that file up and relinks.
 
@@ -105,9 +105,8 @@ Do not add machine-specific values to a tracked file, and do not commit the over
 
 ## Platform split to keep in mind
 
-The configs target **macOS + Homebrew** (`/opt/homebrew` paths, `macos_titlebar_color`, `cmd+*` key maps), while `index.md` documents the original **Manjaro/`yay`** bootstrap. The two are not kept in sync; treat `index.md` as historical setup notes unless asked to update them.
+GitHub Pages serves `index.html`, `catalog.css`, and `catalog.js`. Keep the catalog aligned with `Brewfile` and `bootstrap.sh`. Manual macOS and historical Manjaro notes live in `setup.md` and are excluded from the site.
 
-`_config.yml` (Jekyll `remote_theme`) exists only so GitHub Pages publishes `index.md` as a web page. Editing `index.md` edits that published page.
 
 ## zshrc.sh structure
 
