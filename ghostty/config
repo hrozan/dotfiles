@@ -21,6 +21,11 @@ font-size              = 13
 # so the intent survives a font change.
 font-feature = calt
 
+# kitty on macOS darkens/thickens glyphs by default (text_composition_strategy
+# "platform"); Ghostty blends natively, so light-on-dark text reads thinner.
+# font-thicken is the closest match to kitty's stroke weight.
+font-thicken = true
+
 # --- Theme ------------------------------------------------------------------
 # Moonfly, as shipped by Ghostty. Same upstream as the Neovim colorscheme
 # (github.com/bluz71/vim-moonfly-colors), so editor and terminal agree.
