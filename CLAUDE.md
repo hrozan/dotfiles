@@ -15,9 +15,13 @@ Consequence: editing a file here changes the live configuration immediately. The
 | `zshrc.sh` | `~/.zshrc` | symlinked |
 | `zshenv.sh` | `~/.zshenv` | symlinked (read by *every* zsh, before `zshrc.sh`) |
 | `kitty.conf` | `~/.config/kitty/kitty.conf` | symlinked |
+| `ghostty/config` | `~/.config/ghostty/config` | symlinked |
 | `starship.toml` | `~/.config/starship.toml` | symlinked |
 | `leaf/config.toml` | `~/.config/leaf/config.toml` | symlinked |
 | `leaf/themes/moonfly.toml` | `~/.config/leaf/themes/moonfly.toml` | symlinked |
+| `rex/init.lua` | `~/.config/rex/init.lua` | symlinked |
+| `rex/themes/moonfly.conf` | `~/.config/rex/themes/moonfly.conf` | symlinked |
+| `rex/apply-appearance.sh` | `~/.config/rex/apply-appearance.sh` | symlinked (a script, not a config) |
 | `.gitconfig` | `~/.gitconfig` | symlinked |
 | `.ideavimrc` | `~/.ideavimrc` | symlinked |
 | `Powershell.ps1` | Windows `$PROFILE` | Windows-only, dormant on this machine |
@@ -27,7 +31,7 @@ Consequence: editing a file here changes the live configuration immediately. The
 **Not in this repo, on purpose:**
 
 - The Neovim config is its own repo (`github.com/hrozan/nvim`, cloned to `~/.config/nvim` by `bootstrap.sh`).
-- `btop`, `ghostty` and `zed` configs are out of scope.
+- `btop` and `zed` configs are out of scope.
 - `~/.config/gh/config.yml` and `~/.claude/settings.json` were tracked until they were dropped on purpose: both tools rewrite their own config, and neither is worth syncing. Don't re-add them.
 - Nothing python is tracked or installed by the `Brewfile` any more (pyenv, pyenv-virtualenv, pipx, jupyterlab), and `zshrc.sh` no longer initialises pyenv. `duti`, `visual-studio-code` and `create-tauri-app` are likewise out.
 - `wez-term/` is tracked (it came from `main`) but deliberately **not** linked by `install.sh`: wezterm is not installed, and there is no `~/.config/wezterm`. It is a backup, not part of the sync, so `--check` says nothing about it.
@@ -37,7 +41,7 @@ Consequence: editing a file here changes the live configuration immediately. The
 
 A tool that rewrites its own config (`gh config set`, Claude Code's `/config`) may replace the symlink with a regular file. Nothing breaks and nothing is lost — `--check` reports it as `a real file, not a link`, and the next `./install.sh` backs that file up and relinks.
 
-`--check` reports symlinks (missing, drifted, or replaced by a real file), Brewfile formulae and casks, the fonts `kitty.conf` pins, the Neovim checkout, and whether any credential file has become tracked. It never writes anything, and exits 1 on any problem, so it is safe in a pre-commit hook or CI. The Brewfile scan deliberately compares against `brew list` rather than calling `brew bundle check`, which aborts outright if the `npm` entry's node install is broken; cargo and npm entries are therefore not covered.
+`--check` reports symlinks (missing, drifted, or replaced by a real file), Brewfile formulae and casks, the fonts `kitty.conf` pins, Rex's appearance preferences, the Neovim checkout, and whether any credential file has become tracked. It never writes anything, and exits 1 on any problem, so it is safe in a pre-commit hook or CI. The Brewfile scan deliberately compares against `brew list` rather than calling `brew bundle check`, which aborts outright if the `npm` entry's node install is broken; cargo and npm entries are therefore not covered.
 
 The font check resolves each `postscript_name=` pin to a font file, treating `Name_Bold` as a variable-font instance of `Name`. It cannot verify that kitty itself resolves the instance — only `kitty +list-fonts --psnames`, which needs a terminal, can do that.
 
@@ -74,8 +78,14 @@ Two `can't change option: zle` warnings from that command are expected and
 harmless — `fzf` and zsh-syntax-highlighting both want `zle`, which a non-tty
 shell has no use for.
 
-`brew bundle dump --force` re-adds `btop`, `ghostty` and `zed` if they are
+`brew bundle dump --force` re-adds `btop` and `zed` if they are
 installed locally; prune them again before committing.
+
+Ghostty validates its own config and exits 1, naming the offending line:
+
+```bash
+ghostty +validate-config --config-file=ghostty/config
+```
 
 `kitty` 0.49 has no config-check flag (`--debug-config` was removed). Reload and surface parse warnings from inside kitty with `load_config_file`: **ctrl+shift+f5**, or **⌃⌘,** on macOS. Bad directives are reported in a kitty warning window, not on stderr.
 
@@ -127,6 +137,54 @@ Known wart: Docker Desktop appends its own block (an `fpath` line plus an unguar
 - `themes/moonfly.toml` is the third place Moonfly lives, after `kitty.conf` and the Neovim colorscheme. Its Markdown colors follow Moonfly's `@markup.*` treesitter groups; change it together with the other two.
 - `config.toml` selects it by name (`theme = "moonfly"`), which leaf resolves from `~/.config/leaf/themes/`. leaf only ships syntect's built-in syntax themes, so fenced code keeps `base16-ocean.dark`.
 - Validate a theme edit without touching the live config: `XDG_CONFIG_HOME=<tmp dir with leaf/ symlinked> leaf --inline ansi file.md`. A bad color value makes leaf exit with an error, but a misspelt key is silently ignored (the base preset's color shows instead), so check key names against upstream's `gruvbox.toml`.
+
+## rex/ structure
+
+Rex splits its configuration in two, and only one half is a file, so a symlink
+alone does **not** sync a machine.
+
+- `init.lua` is read by the Rex **server** (`rex config check` shows what loaded,
+  `rex config reload` re-reads it). It binds keys with `rex.bind`.
+- `apply-appearance.sh` pushes font, theme, padding, cursor and pane borders in
+  over the control socket, because the Mac app keeps them in
+  `~/Library/Preferences/com.superlogical.rex.plist`, not in `init.lua`. It is
+  idempotent; `install.sh --check` verifies the result.
+- `themes/moonfly.conf` is Moonfly in **Ghostty's** palette format, which is what
+  `client.theme.import` reads. It is the fourth place Moonfly lives, after
+  `kitty.conf`, `ghostty/config` and `leaf/themes/moonfly.toml` — plus the Neovim
+  colorscheme. Change them together or they drift.
+
+Hard-won details, each of which cost a debugging session once:
+
+- **Remote Control** (Settings > General) must be ON or every `client.setting.*`
+  call is refused with *"Rex.app is not accepting actions"*, and the script, which
+  runs under `set -e`, dies on the first one.
+- **Every import creates a new theme.** `client.theme.import` names them
+  `Imported Theme`, `Imported Theme 2`, ... and ignores a `name =` key in the
+  `.conf`; there is no action to delete one. Hence the script imports only when
+  the first is missing. Duplicates can only be pruned by rewriting
+  `Workspace.customThemes` in the plist **while the app is quit** — cfprefsd
+  overwrites the edit otherwise. That key is Data holding JSON, so `defaults read`
+  prints a hex blob: decode it with `plistlib`, don't grep it.
+- **The theme settings take the theme's name**, i.e. `Imported Theme`, never
+  `moonfly` and never the `custom-<UUID>` id.
+- **The light slot only accepts a light theme.** Moonfly is dark, so
+  `themes.light.palette` refuses it by name *and* by id; the appearance is pinned
+  to `dark` instead, which means the light slot is never reached.
+- **Several settings are enums, not colors**: `bold_italic` takes
+  `both|bold_only|italic_only|neither`, the selection colors take
+  `theme|cell_foreground|cell_background` (kitty's hex values ride along in the
+  imported theme, so `theme` is right), and `active_border_color` takes a palette
+  name such as `blue`, which resolves to Moonfly's `color4` `#80a0ff`.
+- **Pick the client by ID, not label.** `rex client ls` prints `CLIENT` as
+  `Rex 1.0.1`, two whitespace-separated fields, so a fixed column index is wrong;
+  and after an app restart the old entry keeps the same label with
+  `(connection lost)`, which makes the label ambiguous.
+- Rex is **not in Homebrew**: the `rex` formula is Rexify, an unrelated remote
+  execution tool, exactly like the `leaf` formula trap above. It is installed by
+  hand, so `bootstrap.sh` does not install it and `--check` skips cleanly when
+  `/Applications/Rex.app` is absent.
+- `rex.bind` uses modifier order `shift+cmd+...`, as the existing bindings show.
 
 ## Commit conventions
 
